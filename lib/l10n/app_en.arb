@@ -1,0 +1,53 @@
+{
+  "appTitle": "MindCast",
+  "home": "Home",
+  "search": "Search",
+  "library": "Library",
+  "profile": "Profile",
+  "settings": "Settings",
+  "darkMode": "Dark Mode",
+  "language": "Language",
+  "login": "Login",
+  "logout": "Logout",
+  "email": "Email",
+  "password": "Password",
+  "categories": "Categories",
+  "featured": "Featured",
+  "recentlyAdded": "Recently Added",
+  "continueListening": "Continue Listening",
+  "about": "About",
+  "episodes": "Episodes",
+  "listenAudio": "Listen Audio",
+  "watchVideo": "Watch Video",
+  "description": "Description",
+  "notifications": "Notifications",
+  "continueListening": "Continue Listening",
+  "recentlyAdded": "Recently Added",
+  "featured": "FEATURED",
+  "errorLoadingFeatured": "Error loading featured",
+  "categories": "Categories",
+  "error": "Error",
+  "noResultsFound": "No results found",
+  "myLibrary": "My Library",
+  "libraryEmpty": "Your library is empty",
+  "about": "About",
+  "videoPlayer": "Video Player",
+  "audioPlayer": "Audio Player",
+  "markAllAsRead": "Mark all as read",
+  "clearAll": "Clear all",
+  "noNewNotifications": "No new notifications",
+  "pleaseLoginToViewProfile": "Please login to view your profile",
+  "loginFailed": "Login failed. Please check your credentials.",
+  "simulateNotification": "Simulate Notification",
+  "welcomeToMindCast": "Welcome to MindCast!",
+  "thanksForExploring": "Thanks for exploring the new settings.",
+  "errorPrefix": "Error: {errorMessage}",
+  "searchHint": "Search episodes, teachers...",
+  "@errorPrefix": {
+    "placeholders": {
+      "errorMessage": {
+        "type": "String"
+      }
+    }
+  }
+}

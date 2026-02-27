@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../domain/entities/podcast_entities.dart';
+import 'package:go_router/go_router.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../providers/podcast_providers.dart';
 import '../../widgets/episode_card.dart';
@@ -15,15 +17,17 @@ class HomeScreen extends ConsumerWidget {
     final featured = ref.watch(featuredEpisodesProvider);
     final recent = ref.watch(recentEpisodesProvider);
 
+    final l10n = AppLocalizations.of(context)!;
+
     return Scaffold(
       body: CustomScrollView(
         slivers: [
-          _buildAppBar(),
-          _buildFeaturedBanner(featured),
-          _buildCategories(categories),
-          _buildSectionHeader('Continue Listening'),
+          _buildAppBar(context),
+          _buildFeaturedBanner(context, featured),
+          _buildCategories(context, categories),
+          _buildSectionHeader(l10n.continueListening),
           _buildRecentEpisodes(recent),
-          _buildSectionHeader('Recently Added'),
+          _buildSectionHeader(l10n.recentlyAdded),
           _buildRecentEpisodes(recent),
           const SliverPadding(padding: EdgeInsets.only(bottom: 100)),
         ],
@@ -31,18 +35,21 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildAppBar() {
+  Widget _buildAppBar(BuildContext context) {
     return SliverAppBar(
       floating: true,
       title: const Text('MindCast'),
       actions: [
-        IconButton(icon: const Icon(Icons.notifications_none), onPressed: () {}),
-        IconButton(icon: const Icon(Icons.settings_outlined), onPressed: () {}),
+        IconButton(
+          icon: const Icon(Icons.notifications_none), 
+          onPressed: () => context.push('/notifications'),
+        ),
       ],
     );
   }
 
-  Widget _buildFeaturedBanner(AsyncValue<List<Episode>> episodes) {
+  Widget _buildFeaturedBanner(BuildContext context, AsyncValue<List<Episode>> episodes) {
+    final l10n = AppLocalizations.of(context)!;
     return SliverToBoxAdapter(
       child: episodes.when(
         data: (list) => SizedBox(
@@ -58,7 +65,7 @@ class HomeScreen extends ConsumerWidget {
                   image: DecorationImage(
                     image: NetworkImage(episode.thumbnailUrl),
                     fit: BoxFit.cover,
-                    colorFilter: ColorFilter.mode(Colors.black.withOpacity(0.3), BlendMode.darken),
+                    colorFilter: ColorFilter.mode(Colors.black.withValues(alpha: 0.3), BlendMode.darken),
                   ),
                 ),
                 child: Padding(
@@ -73,7 +80,7 @@ class HomeScreen extends ConsumerWidget {
                           color: AppTheme.accentColor,
                           borderRadius: BorderRadius.circular(4),
                         ),
-                        child: const Text('FEATURED', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 10)),
+                        child: Text(l10n.featured, style: const TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 10)),
                       ),
                       const SizedBox(height: 8),
                       Text(episode.title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold), maxLines: 2),
@@ -86,17 +93,18 @@ class HomeScreen extends ConsumerWidget {
           ),
         ),
         loading: () => const SizedBox(height: 200, child: Center(child: CircularProgressIndicator())),
-        error: (e, s) => const SizedBox(height: 200, child: Center(child: Text('Error loading featured'))),
+        error: (e, s) => SizedBox(height: 200, child: Center(child: Text(l10n.errorLoadingFeatured))),
       ),
     );
   }
 
-  Widget _buildCategories(AsyncValue<List<Category>> categories) {
+  Widget _buildCategories(BuildContext context, AsyncValue<List<Category>> categories) {
+    final l10n = AppLocalizations.of(context)!;
     return SliverToBoxAdapter(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildSectionHeader('Categories', isSliver: false),
+          _buildSectionHeader(l10n.categories, isSliver: false),
           SizedBox(
             height: 50,
             child: categories.when(
@@ -109,7 +117,7 @@ class HomeScreen extends ConsumerWidget {
                 },
               ),
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, s) => const Text('Error'),
+              error: (e, s) => Text(l10n.error),
             ),
           ),
         ],

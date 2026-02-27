@@ -50,6 +50,10 @@ dependencies:
   percent_indicator: ^4.2.5
   hive: ^2.2.3
   path_provider: ^2.1.5
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  flutter_local_notifications: ^20.1.0
 
 dev_dependencies:
   flutter_test:
@@ -67,7 +71,8 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
-
+  generate: true
+  
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

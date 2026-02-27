@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio/just_audio.dart';
+import '../../../l10n/app_localizations.dart';
 import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
 import '../../providers/podcast_providers.dart';
@@ -58,6 +59,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
   @override
   Widget build(BuildContext context) {
     final episodeAsync = ref.watch(episodeDetailProvider(widget.episodeId));
+    final l10n = AppLocalizations.of(context)!;
     final type = GoRouterState.of(context).uri.queryParameters['type'] ?? 'audio';
     _isVideo = type == 'video';
 
@@ -65,7 +67,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
-        title: Text(_isVideo ? 'Video Player' : 'Audio Player'),
+        title: Text(_isVideo ? l10n.videoPlayer : l10n.audioPlayer),
       ),
       body: episodeAsync.when(
         data: (episode) {
@@ -91,7 +93,7 @@ class _PlayerScreenState extends ConsumerState<PlayerScreen> {
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, s) => Center(child: Text('Error: $e')),
+        error: (e, s) => Center(child: Text(l10n.errorPrefix(e.toString()))),
       ),
     );
   }

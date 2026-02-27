@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../providers/podcast_providers.dart';
+import '../../../l10n/app_localizations.dart';
 
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
@@ -17,13 +18,14 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     final searchResults = ref.watch(searchEpisodesProvider(_query));
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
         title: TextField(
           controller: _searchController,
-          decoration: const InputDecoration(
-            hintText: 'Search episodes, teachers...',
+          decoration: InputDecoration(
+            hintText: l10n.searchHint,
             border: InputBorder.none,
           ),
           onChanged: (value) => setState(() => _query = value),
@@ -31,7 +33,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       ),
       body: searchResults.when(
         data: (list) => list.isEmpty
-            ? const Center(child: Text('No results found'))
+            ? Center(child: Text(l10n.noResultsFound))
             : ListView.builder(
                 padding: const EdgeInsets.all(16),
                 itemCount: list.length,
@@ -49,7 +51,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
                 },
               ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, s) => Center(child: Text('Error: $e')),
+        error: (e, s) => Center(child: Text(l10n.errorPrefix(e.toString()))),
       ),
     );
   }

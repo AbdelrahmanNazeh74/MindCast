@@ -3,61 +3,67 @@ import 'package:flutter/material.dart';
 class AppTheme {
   static const Color primaryColor = Color(0xFF6C3FC5); // Deep Purple
   static const Color accentColor = Color(0xFFF5A623); // Gold
-  static const Color backgroundColor = Color(0xFF0F0F0F); // Near Black
-  static const Color surfaceColor = Color(0xFF1E1E1E); // Dark Gray
+  static const Color darkBackgroundColor = Color(0xFF0F0F0F);
+  static const Color darkSurfaceColor = Color(0xFF1E1E1E);
+  static const Color lightBackgroundColor = Color(0xFFF8F9FA);
+  static const Color lightSurfaceColor = Color(0xFFFFFFFF);
 
   static ThemeData get darkTheme {
+    return _buildTheme(Brightness.dark, darkBackgroundColor, darkSurfaceColor);
+  }
+
+  static ThemeData get lightTheme {
+    return _buildTheme(Brightness.light, lightBackgroundColor, lightSurfaceColor);
+  }
+
+  static ThemeData _buildTheme(Brightness brightness, Color bg, Color surface) {
+    final isDark = brightness == Brightness.dark;
+    final textColor = isDark ? Colors.white : Colors.black87;
+    final greyColor = isDark ? Colors.grey : Colors.black54;
+
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: brightness,
       primaryColor: primaryColor,
-      scaffoldBackgroundColor: backgroundColor,
-      colorScheme: const ColorScheme.dark(
+      scaffoldBackgroundColor: bg,
+      colorScheme: ColorScheme(
+        brightness: brightness,
         primary: primaryColor,
-        secondary: accentColor,
-        surface: surfaceColor,
-        background: backgroundColor,
         onPrimary: Colors.white,
-        onSecondary: Colors.black,
-        onSurface: Colors.white,
-        onBackground: Colors.white,
+        secondary: accentColor,
+        onSecondary: isDark ? Colors.black : Colors.white,
+        error: Colors.red,
+        onError: Colors.white,
+        surface: surface,
+        onSurface: textColor,
       ),
-      appBarTheme: const AppBarTheme(
-        backgroundColor: backgroundColor,
+      appBarTheme: AppBarTheme(
+        backgroundColor: bg,
         elevation: 0,
         centerTitle: false,
+        iconTheme: IconThemeData(color: textColor),
         titleTextStyle: TextStyle(
-          color: Colors.white,
+          color: textColor,
           fontSize: 20,
           fontWeight: FontWeight.bold,
         ),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: surfaceColor,
-        selectedItemColor: accentColor,
-        unselectedItemColor: Colors.grey,
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: surface,
+        selectedItemColor: primaryColor,
+        unselectedItemColor: greyColor,
         type: BottomNavigationBarType.fixed,
       ),
-      elevatedButtonTheme: ElevatedButtonThemeData(
-        style: ElevatedButton.styleFrom(
-          backgroundColor: primaryColor,
-          foregroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
-        ),
-      ),
-      textTheme: const TextTheme(
-        displayLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: Colors.white),
-        titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
-        bodyLarge: TextStyle(fontSize: 16, color: Colors.white),
-        bodyMedium: TextStyle(fontSize: 14, color: Colors.grey),
+      textTheme: TextTheme(
+        displayLarge: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: textColor),
+        titleLarge: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: textColor),
+        bodyLarge: TextStyle(fontSize: 16, color: textColor),
+        bodyMedium: TextStyle(fontSize: 14, color: greyColor),
       ),
       cardTheme: CardThemeData(
-        color: surfaceColor,
+        color: surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        elevation: 0,
+        elevation: isDark ? 0 : 2,
       ),
     );
   }

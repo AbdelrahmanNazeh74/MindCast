@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../providers/podcast_providers.dart';
 import '../../../core/theme/app_theme.dart';
 import 'package:go_router/go_router.dart';
@@ -12,6 +13,7 @@ class EpisodeDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final episodeAsync = ref.watch(episodeDetailProvider(episodeId));
 
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       body: episodeAsync.when(
         data: (episode) => CustomScrollView(
@@ -49,7 +51,7 @@ class EpisodeDetailScreen extends ConsumerWidget {
                           child: ElevatedButton.icon(
                             onPressed: () => context.push('/player/${episode.id}?type=audio'),
                             icon: const Icon(Icons.headphones),
-                            label: const Text('LISTEN AUDIO'),
+                            label: Text(l10n.listenAudio.toUpperCase()),
                           ),
                         ),
                         const SizedBox(width: 12),
@@ -57,7 +59,7 @@ class EpisodeDetailScreen extends ConsumerWidget {
                           child: OutlinedButton.icon(
                             onPressed: () => context.push('/player/${episode.id}?type=video'),
                             icon: const Icon(Icons.play_circle_outline),
-                            label: const Text('WATCH VIDEO'),
+                            label: Text(l10n.watchVideo.toUpperCase()),
                             style: OutlinedButton.styleFrom(
                               side: BorderSide(color: AppTheme.primaryColor),
                               foregroundColor: AppTheme.primaryColor,
@@ -67,7 +69,7 @@ class EpisodeDetailScreen extends ConsumerWidget {
                       ],
                     ),
                     const SizedBox(height: 24),
-                    const Text('Description', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    Text(l10n.description, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     Text(episode.description, style: const TextStyle(color: Colors.white70, height: 1.5)),
                     const SizedBox(height: 32),
@@ -78,7 +80,7 @@ class EpisodeDetailScreen extends ConsumerWidget {
           ],
         ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, s) => Center(child: Text('Error: $e')),
+        error: (e, s) => Center(child: Text(l10n.errorPrefix(e.toString()))),
       ),
     );
   }

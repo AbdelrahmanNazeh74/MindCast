@@ -1,0 +1,53 @@
+{
+  "appTitle": "مايند كاست",
+  "home": "الرئيسية",
+  "search": "البحث",
+  "library": "المكتبة",
+  "profile": "الملف الشخصي",
+  "settings": "الإعدادات",
+  "darkMode": "الوضع الليلي",
+  "language": "اللغة",
+  "login": "تسجيل الدخول",
+  "logout": "تسجيل الخروج",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "categories": "التصنيفات",
+  "featured": "مميز",
+  "recentlyAdded": "أضيف حديثا",
+  "continueListening": "متابعة الاستماع",
+  "about": "حول",
+  "episodes": "الحلقات",
+  "listenAudio": "استمع صوتي",
+  "watchVideo": "شاهد فيديو",
+  "description": "الوصف",
+  "notifications": "الإشعارات",
+  "continueListening": "واصل الاستماع",
+  "recentlyAdded": "أضيف مؤخراً",
+  "featured": "مميز",
+  "errorLoadingFeatured": "خطأ في تحميل المميز",
+  "categories": "الفئات",
+  "error": "خطأ",
+  "noResultsFound": "لم يتم العثور على نتائج",
+  "myLibrary": "مكتبتي",
+  "libraryEmpty": "مكتبتك فارغة",
+  "about": "حول",
+  "videoPlayer": "مشغل الفيديو",
+  "audioPlayer": "مشغل الصوت",
+  "markAllAsRead": "تحديد الكل كمقروء",
+  "clearAll": "مسح الكل",
+  "noNewNotifications": "لا توجد إشعارات جديدة",
+  "pleaseLoginToViewProfile": "يرجى تسجيل الدخول لعرض ملفك الشخصي",
+  "loginFailed": "فشل تسجيل الدخول. يرجى التحقق من بياناتك.",
+  "simulateNotification": "محاكاة إشعار",
+  "welcomeToMindCast": "مرحباً بك في مايند كاست!",
+  "thanksForExploring": "شكراً لاستكشاف الإعدادات الجديدة.",
+  "errorPrefix": "خطأ: {errorMessage}",
+  "searchHint": "ابحث عن الحلقات، المعلمين...",
+  "@errorPrefix": {
+    "placeholders": {
+      "errorMessage": {
+        "type": "String"
+      }
+    }
+  }
+}

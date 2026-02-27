@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/podcast_providers.dart';
 import '../../widgets/episode_card.dart';
+import '../../../l10n/app_localizations.dart';
 
 class TeacherProfileScreen extends ConsumerWidget {
   final String teacherId;
@@ -12,6 +13,7 @@ class TeacherProfileScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final teachers = ref.watch(teachersProvider);
     final episodes = ref.watch(teacherEpisodesProvider(teacherId));
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: teachers.when(
@@ -33,11 +35,11 @@ class TeacherProfileScreen extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('About', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text(l10n.about, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                       const SizedBox(height: 8),
                       Text(teacher.bio, style: const TextStyle(color: Colors.white70, height: 1.5)),
                       const SizedBox(height: 24),
-                      const Text('Episodes', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                      Text(l10n.episodes, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                     ],
                   ),
                 ),
@@ -59,14 +61,14 @@ class TeacherProfileScreen extends ConsumerWidget {
                   ),
                 ),
                 loading: () => const SliverToBoxAdapter(child: Center(child: CircularProgressIndicator())),
-                error: (e, s) => SliverToBoxAdapter(child: Center(child: Text('Error: $e'))),
+                error: (e, s) => SliverToBoxAdapter(child: Center(child: Text(l10n.errorPrefix(e.toString())))),
               ),
               const SliverPadding(padding: EdgeInsets.only(bottom: 100)),
             ],
           );
         },
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, s) => Center(child: Text('Error: $e')),
+        error: (e, s) => Center(child: Text(l10n.errorPrefix(e.toString()))),
       ),
     );
   }

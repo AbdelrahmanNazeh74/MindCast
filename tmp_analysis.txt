@@ -1,0 +1,17 @@
+Analyzing ....
+
+  error - lib/core/utils/notification_service.dart:31:43 - The named parameter 'settings' is required, but there's no corresponding argument. Try adding the required argument. - missing_required_argument
+  error - lib/core/utils/notification_service.dart:32:7 - The named parameter 'initializationSettings' isn't defined. Try correcting the name to an existing named parameter's name, or defining a named parameter with the name 'initializationSettings'. - undefined_named_parameter
+  error - lib/main.dart:5:8 - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+  error - lib/main.dart:40:9 - The values in a const list literal must be constants. Try removing the keyword 'const' from the list literal. - non_constant_list_element
+  error - lib/main.dart:40:9 - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name. - undefined_identifier
+  error - lib/presentation/screens/auth/login_screen.dart:4:8 - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+  error - lib/presentation/screens/auth/login_screen.dart:40:18 - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name. - undefined_identifier
+  error - lib/presentation/screens/profile/profile_screen.dart:4:8 - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+  error - lib/presentation/screens/profile/profile_screen.dart:12:18 - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name. - undefined_identifier
+  error - lib/presentation/screens/settings/settings_screen.dart:3:8 - Target of URI doesn't exist: 'package:flutter_gen/gen_l10n/app_localizations.dart'. Try creating the file referenced by the URI, or try using a URI for a file that does exist. - uri_does_not_exist
+  error - lib/presentation/screens/settings/settings_screen.dart:12:18 - Undefined name 'AppLocalizations'. Try correcting the name to one that is defined, or defining the name. - undefined_identifier
+   info - lib/presentation/screens/home/home_screen.dart:61:64 - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+   info - lib/presentation/widgets/mini_player.dart:28:37 - 'withOpacity' is deprecated and shouldn't be used. Use .withValues() to avoid precision loss. Try replacing the use of the deprecated member with the replacement. - deprecated_member_use
+
+13 issues found.

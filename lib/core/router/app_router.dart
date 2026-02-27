@@ -8,6 +8,10 @@ import '../../presentation/screens/player/player_screen.dart';
 import '../../presentation/screens/category/category_screen.dart';
 import '../../presentation/screens/teacher_profile/teacher_profile_screen.dart';
 import '../../presentation/widgets/mini_player.dart';
+import '../../presentation/screens/profile/profile_screen.dart';
+import '../../presentation/screens/settings/settings_screen.dart';
+import '../../presentation/screens/auth/login_screen.dart';
+import '../../presentation/screens/notifications/notification_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>();
 final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>();
@@ -37,9 +41,21 @@ class AppRouter {
           ),
           GoRoute(
             path: '/profile',
-            builder: (context, state) => const Scaffold(body: Center(child: Text('Profile'))),
+            builder: (context, state) => const ProfileScreen(),
           ),
         ],
+      ),
+      GoRoute(
+        path: '/login',
+        builder: (context, state) => const LoginScreen(),
+      ),
+      GoRoute(
+        path: '/settings',
+        builder: (context, state) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/notifications',
+        builder: (context, state) => const NotificationScreen(),
       ),
       GoRoute(
         path: '/episode/:id',

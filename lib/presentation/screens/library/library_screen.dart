@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../providers/podcast_providers.dart';
+import '../../../l10n/app_localizations.dart';
 
 class LibraryScreen extends ConsumerWidget {
   const LibraryScreen({super.key});
@@ -9,12 +10,13 @@ class LibraryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final bookmarked = ref.watch(bookmarkedEpisodesProvider);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My Library')),
+      appBar: AppBar(title: Text(l10n.myLibrary)),
       body: bookmarked.when(
         data: (list) => list.isEmpty
-            ? const Center(child: Text('Your library is empty'))
+            ? Center(child: Text(l10n.libraryEmpty))
             : ListView.builder(
                 padding: const EdgeInsets.all(16),
                 itemCount: list.length,
@@ -32,7 +34,7 @@ class LibraryScreen extends ConsumerWidget {
                 },
               ),
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, s) => Center(child: Text('Error: $e')),
+        error: (e, s) => Center(child: Text(l10n.errorPrefix(e.toString()))),
       ),
     );
   }
